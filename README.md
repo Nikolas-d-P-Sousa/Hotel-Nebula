@@ -1,180 +1,214 @@
-# 🏨 Hotel Nebula API
+# 🏨 Hotel Nebula - Projeto de Banco de Dados NoSQL & API
 
-API RESTful desenvolvida para o gerenciamento de um hotel, cobrindo desde o cadastro de hóspedes e quartos até reservas, hospedagens, serviços e o dashboard financeiro.
-
-## 🛠️ Tecnologias Utilizadas
-
-- **Linguagem:** Kotlin
-- **Framework:** Spring Boot (v3.3.5)
-- **Banco de Dados:** MongoDB (via Spring Data MongoDB)
-- **Gerenciador de Dependências:** Gradle
-- **Java:** JDK 17
+Este repositório contém a entrega completa do projeto de banco de dados NoSQL para o **Hotel Nebula**, englobando a modelagem, implementação e as consultas de extração de dados (Radar de Comando), além da API RESTful desenvolvida em Kotlin e Spring Boot.
 
 ---
 
-## 🚀 Como Executar o Projeto
+# 📘 Parte 1: Origem do Sistema e Modelagem
 
-1. Certifique-se de que o MongoDB está rodando e acessível (localmente ou via MongoDB Atlas).
-2. Verifique se as configurações de conexão no arquivo `src/main/resources/application.properties` estão corretas:
-   ```properties
-   spring.data.mongodb.uri=sua_uri_do_mongo_aqui
-   server.port=8083
-   ```
-3. No terminal, na raiz do projeto, execute:
-   ```bash
-   ./gradlew bootRun
-   ```
-   *A API estará disponível em `http://localhost:8083` (ou na porta configurada).*
+## 1.1 Núcleos Principais de Informação
+O sistema foi estruturado para contemplar os seguintes núcleos: **Hóspedes, Quartos, Reservas, Hospedagens, Pagamentos, Funcionários e Avaliações (Feedbacks)**.
+
+## 1.2 Justificativa da Modelagem (Documentos Embutidos vs. Referências)
+Como o MongoDB é um banco NoSQL orientado a documentos, a modelagem foi pensada para otimizar a leitura e garantir a integridade histórica dos dados:
+
+*   **Uma reserva deve guardar dados do hóspede embutidos ou referenciados?**
+    *   **Decisão:** **Híbrida**. Utilizamos a referência (`hospede_id`) para manter o vínculo atual, mas também embutimos um `hospede_snapshot` (nome, e-mail, telefone) e `quarto_snapshot` dentro da reserva. **Justificativa:** Se o hóspede mudar de telefone no futuro, a reserva antiga não deve ser alterada. O snapshot garante a integridade do dado no momento da compra.
+*   **Avaliações ficam dentro do documento do quarto ou em coleção própria?**
+    *   **Decisão:** **Coleção própria (`feedbacks`)**. **Justificativa:** As avaliações crescem indefinidamente. Se ficassem dentro do documento do quarto, o documento ultrapassaria o limite de 16MB do MongoDB rapidamente, além de deixar a busca pelos dados do quarto muito lenta.
+*   **Serviços consumidos ficam dentro da hospedagem?**
+    *   **Decisão:** **Embutidos (Array de subdocumentos)**. **Justificativa:** A conta final da hospedagem precisa ser lida rapidamente no checkout. Os serviços consumidos pertencem exclusivamente àquela hospedagem e não fazem sentido soltos em outra coleção. Usamos um *array* `servicos_consumidos`.
+*   **Como representar o histórico sem perder flexibilidade?**
+    *   **Decisão:** Uso de **Snapshots** e campos flexíveis. Dados como `caracteristicas` e `comodidades` dos quartos são armazenados como arrays, permitindo adicionar novas comodidades (ex: "carregador elétrico") sem quebrar o banco.
+
+## 1.3 Esquema Inicial das Coleções
+*   `hospedes`: Dados cadastrais, endereço (embutido) e preferências (embutido).
+*   `quartos`: Dados do quarto, características (embutido) e histórico de limpeza.
+*   `reservas`: Vínculo entre hóspede e quarto, contendo snapshots e valores previstos.
+*   `hospedagens`: O check-in real. Contém os serviços consumidos (array) e totais.
+*   `feedbacks`: Notas detalhadas (embutidas), comentários e respostas do hotel.
+*   `servicos`: Catálogo de serviços do hotel (spa, alimentação, etc).
+*   `pagamentos`: Detalhes financeiros, parcelas e transações.
+*   `funcionarios`: Dados da equipe e permissões de acesso.
+
+*(Os exemplos de JSON de cada coleção estão disponíveis na pasta de importação deste repositório).*
 
 ---
 
-## ⚠️ Aviso Importante sobre os IDs
+# ⚙️ Parte 2: Montagem do Núcleo (Implementação)
 
-Os IDs dos documentos neste projeto estão mapeados como **String** no MongoDB (exemplo: `"ObjectId('hsp001')"`). 
-Portanto, **todas as rotas que exigem um ID na URL devem receber uma String**. 
+O banco foi implementado no MongoDB. Abaixo, a explicação da arquitetura adotada na prática:
 
-*Nota: Ao testar no Insomnia ou Postman, se a URL contiver caracteres especiais como parênteses `()` e aspas `'`, use a codificação de URL (URL Encode) para evitar erros de rota.*
-*Exemplo: `GET /hospedes/ObjectId%28%27hsp001%27%29`*
+*   **Escalabilidade e Flexibilidade:** A estrutura permite que um quarto ganhe novas `comodidades` sem alterar o schema de outros quartos.
+*   **Uso Intencional de Arrays:** O array `servicos_consumidos` dentro de `hospedagens` evita a necessidade de fazer *joins* complexos na hora de fechar a conta do hóspede.
+*   **Consistência Mínima:** O uso de IDs no formato String (ex: `"ObjectId('hsp001')"`) garante que as referências entre coleções (ex: `hospede_id` na reserva) sejam sempre rastreáveis.
+
+*(Para executar o banco, basta importar os arquivos JSON disponibilizados nas coleções do MongoDB Compass).*
 
 ---
 
-## 📡 Endpoints da API
+# 🚀 Como Executar a API (Spring Boot)
 
-Abaixo estão listadas todas as requisições possíveis divididas por categorias.
+1. Certifique-se de que o MongoDB está rodando.
+2. Configure a URI no arquivo `src/main/resources/application.properties`.
+3. No terminal, execute: `./gradlew bootRun`
+4. A API estará disponível em `http://localhost:8083`.
+
+---
+
+# 📡 Documentação da API (Endpoints)
+
+*(Aviso: Os IDs no MongoDB são Strings, ex: `"ObjectId('hsp001')"`. Use URL Encode se necessário).*
 
 ### 👤 Hóspedes (`/hospedes`)
-
-| Método | Rota | Descrição |
-| :--- | :--- | :--- |
-| `GET` | `/hospedes` | Lista todos os hóspedes. |
-| `GET` | `/hospedes/{id}` | Busca um hóspede pelo seu ID no MongoDB. |
-| `GET` | `/hospedes/email/{email}` | Busca um hóspede pelo e-mail. |
-| `GET` | `/hospedes/historico/{id}` | Retorna o perfil do hóspede e seu histórico completo (reservas, hospedagens e avaliações). |
-| `POST` | `/hospedes` | Cadastra um novo hóspede. |
-| `PUT` | `/hospedes/{id}` | Atualiza os dados de um hóspede existente. |
-| `DELETE` | `/hospedes/{id}` | Deleta um hóspede. |
+*   `GET /hospedes` - Lista todos.
+*   `GET /hospedes/{id}` - Busca por ID.
+*   `GET /hospedes/historico/{id}` - Retorna perfil + reservas + hospedagens + avaliações.
+*   `POST /hospedes` - Cadastra novo.
+*   `PUT /hospedes/{id}` - Atualiza.
+*   `DELETE /hospedes/{id}` - Deleta.
 
 ### 🛏️ Quartos (`/quartos`)
-
-| Método | Rota | Descrição |
-| :--- | :--- | :--- |
-| `GET` | `/quartos` | Lista todos os quartos. |
-| `GET` | `/quartos/disponiveis` | Lista apenas os quartos com status `"disponivel"`. |
-| `GET` | `/quartos/{id}` | Busca um quarto pelo ID. |
-| `POST` | `/quartos` | Cadastra um novo quarto. |
-| `PUT` | `/quartos/{id}` | Atualiza os dados de um quarto. |
-| `DELETE` | `/quartos/{id}` | Deleta um quarto. |
+*   `GET /quartos` - Lista todos.
+*   `GET /quartos/disponiveis` - Lista apenas os disponíveis.
+*   `GET /quartos/{id}` - Busca por ID.
+*   `POST`, `PUT`, `DELETE` (Rotas padrão).
 
 ### 📅 Reservas (`/reservas`)
-
-| Método | Rota | Descrição |
-| :--- | :--- | :--- |
-| `GET` | `/reservas` | Lista todas as reservas. |
-| `GET` | `/reservas/ativas` | Lista reservas com status `"ativa"` ou `"confirmada"`. |
-| `GET` | `/reservas/{id}` | Busca uma reserva pelo ID. |
-| `POST` | `/reservas` | Cria uma nova reserva. |
-| `PUT` | `/reservas/{id}` | Atualiza uma reserva. |
-| `DELETE` | `/reservas/{id}` | Deleta uma reserva. |
+*   `GET /reservas` - Lista todas.
+*   `GET /reservas/ativas` - Lista ativas/confirmadas.
+*   `GET /reservas/{id}` - Busca por ID.
+*   `POST`, `PUT`, `DELETE` (Rotas padrão).
 
 ### 🏨 Hospedagens (`/hospedagens`)
-
-| Método | Rota | Descrição |
-| :--- | :--- | :--- |
-| `GET` | `/hospedagens` | Lista todas as hospedagens (check-ins realizados). |
-| `GET` | `/hospedagens/{id}` | Busca uma hospedagem pelo ID. |
-| `POST` | `/hospedagens` | Registra uma nova hospedagem. |
-| `PUT` | `/hospedagens/{id}` | Atualiza os dados de uma hospedagem. |
-| `DELETE` | `/hospedagens/{id}` | Deleta uma hospedagem. |
+*   `GET /hospedagens` - Lista todas.
+*   `GET /hospedagens/{id}` - Busca por ID.
+*   `POST`, `PUT`, `DELETE` (Rotas padrão).
 
 ### 🛎️ Serviços (`/servicos`)
+*   `GET /servicos` - Lista todos.
+*   `GET /servicos/disponiveis` - Lista apenas os disponíveis.
+*   `GET /servicos/{id}` - Busca por ID.
+*   `POST`, `PUT`, `DELETE` (Rotas padrão).
 
-| Método | Rota | Descrição |
-| :--- | :--- | :--- |
-| `GET` | `/servicos` | Lista todos os serviços do hotel. |
-| `GET` | `/servicos/disponiveis` | Lista apenas os serviços disponíveis. |
-| `GET` | `/servicos/{id}` | Busca um serviço pelo ID. |
-| `POST` | `/servicos` | Cadastra um novo serviço. |
-| `PUT` | `/servicos/{id}` | Atualiza um serviço. |
-| `DELETE` | `/servicos/{id}` | Deleta um serviço. |
+### ⭐ Avaliações (`/avaliacoes`)
+*   `GET /avaliacoes` - Lista todas.
+*   `GET /avaliacoes/resumo` - Média geral e distribuição por notas.
+*   `GET /avaliacoes/{id}` - Busca por ID.
+*   `POST`, `PUT`, `DELETE` (Rotas padrão).
 
-### ⭐ Avaliações / Feedbacks (`/avaliacoes`)
-
-| Método | Rota | Descrição |
-| :--- | :--- | :--- |
-| `GET` | `/avaliacoes` | Lista todas as avaliações. |
-| `GET` | `/avaliacoes/resumo` | Retorna a média geral, total de avaliações e distribuição por notas. |
-| `GET` | `/avaliacoes/{id}` | Busca uma avaliação pelo ID. |
-| `POST` | `/avaliacoes` | Cria uma nova avaliação. |
-| `PUT` | `/avaliacoes/{id}` | Atualiza uma avaliação. |
-| `DELETE` | `/avaliacoes/{id}` | Deleta uma avaliação. |
-
-### 📊 Dashboard (`/dashboard`)
-
-| Método | Rota | Descrição |
-| :--- | :--- | :--- |
-| `GET` | `/dashboard/faturamento` | Consolida métricas financeiras (faturamento total, receita de serviços) e de ocupação (quartos disponíveis). |
+### 📊 Dashboard
+*   `GET /dashboard/faturamento` - Consolida métricas financeiras e de ocupação.
 
 ---
 
-## 📦 Exemplos de Payload (JSON)
+# 🕵️‍♂️ Parte 3: Radar de Comando (Consultas MongoDB)
 
-Para os métodos `POST` e `PUT`, utilize o cabeçalho `Content-Type: application/json`.
+As consultas abaixo respondem às perguntas de negócio solicitadas e podem ser executadas diretamente no `mongosh` (terminal do MongoDB) ou no MongoDB Compass (aba "Aggregations").
 
-**Exemplo de Hóspede (`POST /hospedes`):**
-```json
-{
-  "nome": "João Silva",
-  "cpf": "111.222.333-44",
-  "email": "joao.silva@email.com",
-  "telefone": "+55 11 99999-9999",
-  "data_nascimento": "1990-01-01",
-  "nacionalidade": "Brasileiro",
-  "endereco": {
-    "logradouro": "Av. Paulista, 1000",
-    "cidade": "São Paulo",
-    "estado": "SP",
-    "cep": "01310-100",
-    "pais": "Brasil"
-  },
-  "preferencias": {
-    "tipo_quarto": "executivo",
-    "andar_alto": true,
-    "fumante": false,
-    "cama": "king"
-  },
-  "data_cadastro": "2026-11-30T10:00:00Z",
-  "ativo": true
-}
+### 1. Quais quartos possuem determinadas características? (Ex: Vista para o mar e banheira)
+**Objetivo:** Encontrar quartos de luxo com vista para o mar e banheira.
+```javascript
+db.quartos.find({
+  "caracteristicas.vista": "mar",
+  "caracteristicas.banheira": true,
+  "status": "disponivel"
+})
 ```
 
-**Exemplo de Avaliação (`POST /avaliacoes`):**
-```json
-{
-  "hospede_id": "ObjectId('hsp001')",
-  "hospedagem_id": "ObjectId('hpd2025001')",
-  "quarto_id": "ObjectId('qrt101')",
-  "data_avaliacao": "2026-11-30T12:00:00Z",
-  "nota_geral": 5.0,
-  "notas_detalhadas": {
-    "limpeza": 5,
-    "atendimento": 5,
-    "conforto": 5,
-    "custo_beneficio": 5,
-    "localizacao": 5
+### 2. Quais hóspedes reservaram mais de uma vez?
+**Objetivo:** Fidelidade e clientes recorrentes.
+```javascript
+db.reservas.aggregate([
+  {
+    $group: {
+      _id: "$hospede_id",
+      totalReservas: { $sum: 1 }
+    }
   },
-  "comentario": "Excelente estadia! Recomendo muito.",
-  "visivel": true
-}
+  {
+    $match: {
+      totalReservas: { $gt: 1 } // Maior que 1
+    }
+  },
+  {
+    $lookup: {
+      from: "hospedes",
+      localField: "_id",
+      foreignField: "_id",
+      as: "dados_hospede"
+    }
+  },
+  { $unwind: "$dados_hospede" },
+  {
+    $project: {
+      _id: 1,
+      totalReservas: 1,
+      "nome_hospede": "$dados_hospede.nome",
+      "email": "$dados_hospede.email"
+    }
+  }
+])
 ```
 
-**Exemplo de Resposta do Dashboard (`GET /dashboard/faturamento`):**
-```json
-{
-  "faturamentoTotalConfirmado": 15380.0,
-  "receitaServicosExtras": 1750.0,
-  "totalHospedagensRegistradas": 10,
-  "totalReservas": 10,
-  "quartosDisponiveis": 7,
-  "totalQuartos": 10
-}
+### 3. Quanto o hotel faturou em um período? (Ex: Abril de 2025)
+**Objetivo:** Somar o faturamento das hospedagens encerradas em um mês específico.
+```javascript
+db.pagamentos.aggregate([
+  {
+    $match: {
+      status: "pago",
+      data_pagamento: {
+        $gte: "2025-04-01T00:00:00Z",
+        $lte: "2025-04-30T23:59:59Z"
+      }
+    }
+  },
+  {
+    $group: {
+      _id: null,
+      faturamentoTotal: { $sum: "$valor_total" }
+    }
+  }
+])
+```
+
+### 4. Quais períodos têm mais ocupação? (Quais meses têm mais reservas?)
+**Objetivo:** Descobrir a sazonalidade do hotel extraindo o mês da data de check-in.
+```javascript
+db.reservas.aggregate([
+  {
+    $project: {
+      mes: { $month: { $dateFromString: { dateString: "$data_checkin" } } }
+    }
+  },
+  {
+    $group: {
+      _id: "$mes",
+      quantidadeReservas: { $sum: 1 }
+    }
+  },
+  {
+    $sort: { quantidadeReservas: -1 } // Do mês mais movimentado para o menos
+  }
+])
+```
+
+### 5. Quais dias da semana são mais movimentados?
+**Objetivo:** Extrair o dia da semana do check-in real.
+```javascript
+db.hospedagens.aggregate([
+  {
+    $project: {
+      diaDaSemana: { $dayOfWeek: { $dateFromString: { dateString: "$checkin_real" } } }
+    }
+  },
+  {
+    $group: {
+      _id: "$diaDaSemana",
+      totalCheckins: { $sum: 1 }
+    }
+  },
+  { $sort: { totalCheckins: -1 } }
+])
 ```
