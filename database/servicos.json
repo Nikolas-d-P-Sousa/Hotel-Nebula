@@ -1,0 +1,179 @@
+[
+  {
+    "_id": "ObjectId('svc001')",
+    "nome": "Café da manhã",
+    "categoria": "alimentacao",
+    "descricao": "Café da manhã completo no restaurante do hotel.",
+    "preco": 45.0,
+    "unidade": "pessoa",
+    "disponivel": true,
+    "horario_disponivel": {
+      "inicio": "06:30",
+      "fim": "10:30"
+    },
+    "tags": [
+      "incluso_suite",
+      "buffet",
+      "opcao_vegana"
+    ]
+  },
+  {
+    "_id": "ObjectId('svc002')",
+    "nome": "Massagem relaxante",
+    "categoria": "bem_estar",
+    "descricao": "Sessão de 60 minutos com óleos essenciais no spa.",
+    "preco": 180.0,
+    "unidade": "sessao",
+    "disponivel": true,
+    "horario_disponivel": {
+      "inicio": "09:00",
+      "fim": "21:00"
+    },
+    "tags": [
+      "spa",
+      "relaxamento",
+      "agendamento"
+    ]
+  },
+  {
+    "_id": "ObjectId('svc003')",
+    "nome": "Lavanderia",
+    "categoria": "conveniencia",
+    "descricao": "Lavagem e secagem de peças de vestuário.",
+    "preco": 80.0,
+    "unidade": "cesto",
+    "disponivel": true,
+    "horario_disponivel": {
+      "inicio": "08:00",
+      "fim": "18:00"
+    },
+    "tags": [
+      "roupas",
+      "conveniencia"
+    ]
+  },
+  {
+    "_id": "ObjectId('svc004')",
+    "nome": "Minibar",
+    "categoria": "alimentacao",
+    "descricao": "Bebidas e snacks selecionados do frigobar do quarto.",
+    "preco": 25.0,
+    "unidade": "item",
+    "disponivel": true,
+    "horario_disponivel": {
+      "inicio": "00:00",
+      "fim": "23:59"
+    },
+    "tags": [
+      "quarto",
+      "bebidas",
+      "24h"
+    ]
+  },
+  {
+    "_id": "ObjectId('svc005')",
+    "nome": "Jantar romântico no quarto",
+    "categoria": "alimentacao",
+    "descricao": "Menu de três tempos servido com exclusividade na acomodação.",
+    "preco": 260.0,
+    "unidade": "casal",
+    "disponivel": true,
+    "horario_disponivel": {
+      "inicio": "19:00",
+      "fim": "23:00"
+    },
+    "tags": [
+      "room_service",
+      "especial",
+      "casal"
+    ]
+  },
+  {
+    "_id": "ObjectId('svc006')",
+    "nome": "Estacionamento diário",
+    "categoria": "transporte",
+    "descricao": "Vaga coberta com manobrista durante a estadia.",
+    "preco": 35.0,
+    "unidade": "diaria",
+    "disponivel": true,
+    "horario_disponivel": {
+      "inicio": "00:00",
+      "fim": "23:59"
+    },
+    "tags": [
+      "veiculo",
+      "coberto",
+      "valet"
+    ]
+  },
+  {
+    "_id": "ObjectId('svc007')",
+    "nome": "Transfer aeroporto",
+    "categoria": "transporte",
+    "descricao": "Translado privativo entre o hotel e o aeroporto.",
+    "preco": 120.0,
+    "unidade": "viagem",
+    "disponivel": true,
+    "horario_disponivel": {
+      "inicio": "05:00",
+      "fim": "23:59"
+    },
+    "tags": [
+      "translado",
+      "privativo",
+      "aeroporto"
+    ]
+  },
+  {
+    "_id": "ObjectId('svc008')",
+    "nome": "Passadoria expressa",
+    "categoria": "conveniencia",
+    "descricao": "Passadoria rápida com entrega em até 3 horas.",
+    "preco": 40.0,
+    "unidade": "lote",
+    "disponivel": true,
+    "horario_disponivel": {
+      "inicio": "07:00",
+      "fim": "20:00"
+    },
+    "tags": [
+      "rapido",
+      "executivo"
+    ]
+  },
+  {
+    "_id": "ObjectId('svc009')",
+    "nome": "Aluguel de bicicleta",
+    "categoria": "lazer",
+    "descricao": "Bicicleta urbana com capacete para passeios na orla.",
+    "preco": 50.0,
+    "unidade": "periodo",
+    "disponivel": true,
+    "horario_disponivel": {
+      "inicio": "07:00",
+      "fim": "18:00"
+    },
+    "tags": [
+      "lazer",
+      "ao_ar_livre"
+    ]
+  },
+  {
+    "_id": "ObjectId('svc010')",
+    "nome": "Sauna privativa",
+    "categoria": "bem_estar",
+    "descricao": "Acesso exclusivo à sauna seca ou a vapor por 45 minutos.",
+    "preco": 95.0,
+    "unidade": "sessao",
+    "disponivel": false,
+    "horario_disponivel": {
+      "inicio": "14:00",
+      "fim": "21:00"
+    },
+    "tags": [
+      "spa",
+      "sauna",
+      "manutencao"
+    ]
+  }
+]

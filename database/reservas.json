@@ -1,0 +1,262 @@
+[
+  {
+    "_id": "ObjectId('rsv2025001')",
+    "hospede_id": "ObjectId('hsp001')",
+    "hospede_snapshot": {
+      "nome": "Carlos Andrade",
+      "email": "carlos.andrade@email.com",
+      "telefone": "+55 11 98765-4321"
+    },
+    "quarto_id": "ObjectId('qrt101')",
+    "quarto_snapshot": {
+      "numero": "101",
+      "tipo": "standard",
+      "preco_diaria": 250.0
+    },
+    "data_checkin": "2025-04-10",
+    "data_checkout": "2025-04-14",
+    "num_noites": 4,
+    "num_hospedes": 2,
+    "valor_total": 1000.0,
+    "status": "concluida",
+    "canal": "site_proprio",
+    "codigo_reserva": "HN-2025-00101",
+    "observacoes": "Solicita berço para bebê.",
+    "data_criacao": "2025-03-28T14:22:00Z",
+    "data_atualizacao": "2025-04-14T11:10:00Z"
+  },
+  {
+    "_id": "ObjectId('rsv2025002')",
+    "hospede_id": "ObjectId('hsp002')",
+    "hospede_snapshot": {
+      "nome": "Mariana Costa",
+      "email": "mariana.costa@email.com",
+      "telefone": "+55 21 99111-2233"
+    },
+    "quarto_id": "ObjectId('qrt301')",
+    "quarto_snapshot": {
+      "numero": "301",
+      "tipo": "deluxe",
+      "preco_diaria": 520.0
+    },
+    "data_checkin": "2025-04-11",
+    "data_checkout": "2025-04-13",
+    "num_noites": 2,
+    "num_hospedes": 2,
+    "valor_total": 1040.0,
+    "status": "concluida",
+    "canal": "booking",
+    "codigo_reserva": "HN-2025-00102",
+    "observacoes": "",
+    "data_criacao": "2025-04-01T10:00:00Z",
+    "data_atualizacao": "2025-04-13T12:00:00Z"
+  },
+  {
+    "_id": "ObjectId('rsv2025003')",
+    "hospede_id": "ObjectId('hsp003')",
+    "hospede_snapshot": {
+      "nome": "Lucas Ferreira",
+      "email": "lucas.ferreira@email.com",
+      "telefone": "+55 31 98844-5566"
+    },
+    "quarto_id": "ObjectId('qrt102')",
+    "quarto_snapshot": {
+      "numero": "102",
+      "tipo": "standard",
+      "preco_diaria": 250.0
+    },
+    "data_checkin": "2025-04-12",
+    "data_checkout": "2025-04-15",
+    "num_noites": 3,
+    "num_hospedes": 2,
+    "valor_total": 750.0,
+    "status": "concluida",
+    "canal": "balcao",
+    "codigo_reserva": "HN-2025-00103",
+    "observacoes": "Chegada prevista no fim da tarde.",
+    "data_criacao": "2025-04-10T16:10:00Z",
+    "data_atualizacao": "2025-04-15T10:30:00Z"
+  },
+  {
+    "_id": "ObjectId('rsv2025004')",
+    "hospede_id": "ObjectId('hsp004')",
+    "hospede_snapshot": {
+      "nome": "Beatriz Almeida",
+      "email": "beatriz.almeida@email.com",
+      "telefone": "+55 41 99677-8899"
+    },
+    "quarto_id": "ObjectId('qrt401')",
+    "quarto_snapshot": {
+      "numero": "401",
+      "tipo": "suite",
+      "preco_diaria": 850.0
+    },
+    "data_checkin": "2025-04-15",
+    "data_checkout": "2025-04-18",
+    "num_noites": 3,
+    "num_hospedes": 2,
+    "valor_total": 2550.0,
+    "status": "concluida",
+    "canal": "site_proprio",
+    "codigo_reserva": "HN-2025-00104",
+    "observacoes": "Aniversário de casamento.",
+    "data_criacao": "2025-04-02T09:15:00Z",
+    "data_atualizacao": "2025-04-18T11:45:00Z"
+  },
+  {
+    "_id": "ObjectId('rsv2025005')",
+    "hospede_id": "ObjectId('hsp005')",
+    "hospede_snapshot": {
+      "nome": "Rafael Oliveira",
+      "email": "rafael.oliveira@email.com",
+      "telefone": "+55 51 98233-4411"
+    },
+    "quarto_id": "ObjectId('qrt201')",
+    "quarto_snapshot": {
+      "numero": "201",
+      "tipo": "executivo",
+      "preco_diaria": 380.0
+    },
+    "data_checkin": "2025-04-16",
+    "data_checkout": "2025-04-19",
+    "num_noites": 3,
+    "num_hospedes": 1,
+    "valor_total": 1140.0,
+    "status": "concluida",
+    "canal": "corporativo",
+    "codigo_reserva": "HN-2025-00105",
+    "observacoes": "Solicita nota fiscal no CNPJ da empresa.",
+    "data_criacao": "2025-04-05T13:20:00Z",
+    "data_atualizacao": "2025-04-19T09:50:00Z"
+  },
+  {
+    "_id": "ObjectId('rsv2025006')",
+    "hospede_id": "ObjectId('hsp006')",
+    "hospede_snapshot": {
+      "nome": "Camila Rocha",
+      "email": "camila.rocha@email.com",
+      "telefone": "+55 71 99344-7788"
+    },
+    "quarto_id": "ObjectId('qrt301')",
+    "quarto_snapshot": {
+      "numero": "301",
+      "tipo": "deluxe",
+      "preco_diaria": 520.0
+    },
+    "data_checkin": "2025-04-20",
+    "data_checkout": "2025-04-22",
+    "num_noites": 2,
+    "num_hospedes": 2,
+    "valor_total": 1040.0,
+    "status": "concluida",
+    "canal": "decolar",
+    "codigo_reserva": "HN-2025-00106",
+    "observacoes": "",
+    "data_criacao": "2025-04-08T11:00:00Z",
+    "data_atualizacao": "2025-04-22T11:20:00Z"
+  },
+  {
+    "_id": "ObjectId('rsv2025007')",
+    "hospede_id": "ObjectId('hsp007')",
+    "hospede_snapshot": {
+      "nome": "Diego Santos",
+      "email": "diego.santos@email.com",
+      "telefone": "+55 81 98711-9090"
+    },
+    "quarto_id": "ObjectId('qrt103')",
+    "quarto_snapshot": {
+      "numero": "103",
+      "tipo": "standard",
+      "preco_diaria": 210.0
+    },
+    "data_checkin": "2025-04-21",
+    "data_checkout": "2025-04-23",
+    "num_noites": 2,
+    "num_hospedes": 1,
+    "valor_total": 420.0,
+    "status": "concluida",
+    "canal": "site_proprio",
+    "codigo_reserva": "HN-2025-00107",
+    "observacoes": "",
+    "data_criacao": "2025-04-12T15:40:00Z",
+    "data_atualizacao": "2025-04-23T10:05:00Z"
+  },
+  {
+    "_id": "ObjectId('rsv2025008')",
+    "hospede_id": "ObjectId('hsp008')",
+    "hospede_snapshot": {
+      "nome": "Sophia Mendes",
+      "email": "sophia.mendes@email.com",
+      "telefone": "+55 11 97555-1212"
+    },
+    "quarto_id": "ObjectId('qrt402')",
+    "quarto_snapshot": {
+      "numero": "402",
+      "tipo": "suite",
+      "preco_diaria": 890.0
+    },
+    "data_checkin": "2025-04-24",
+    "data_checkout": "2025-04-27",
+    "num_noites": 3,
+    "num_hospedes": 2,
+    "valor_total": 2670.0,
+    "status": "concluida",
+    "canal": "booking",
+    "codigo_reserva": "HN-2025-00108",
+    "observacoes": "Transfer do aeroporto solicitado.",
+    "data_criacao": "2025-04-14T18:00:00Z",
+    "data_atualizacao": "2025-04-27T11:30:00Z"
+  },
+  {
+    "_id": "ObjectId('rsv2025009')",
+    "hospede_id": "ObjectId('hsp009')",
+    "hospede_snapshot": {
+      "nome": "Thiago Lima",
+      "email": "thiago.lima@email.com",
+      "telefone": "+55 61 99988-3344"
+    },
+    "quarto_id": "ObjectId('qrt202')",
+    "quarto_snapshot": {
+      "numero": "202",
+      "tipo": "executivo",
+      "preco_diaria": 380.0
+    },
+    "data_checkin": "2025-04-25",
+    "data_checkout": "2025-04-28",
+    "num_noites": 3,
+    "num_hospedes": 2,
+    "valor_total": 1140.0,
+    "status": "concluida",
+    "canal": "site_proprio",
+    "codigo_reserva": "HN-2025-00109",
+    "observacoes": "",
+    "data_criacao": "2025-04-15T08:45:00Z",
+    "data_atualizacao": "2025-04-28T11:00:00Z"
+  },
+  {
+    "_id": "ObjectId('rsv2025010')",
+    "hospede_id": "ObjectId('hsp001')",
+    "hospede_snapshot": {
+      "nome": "Carlos Andrade",
+      "email": "carlos.andrade@email.com",
+      "telefone": "+55 11 98765-4321"
+    },
+    "quarto_id": "ObjectId('qrt501')",
+    "quarto_snapshot": {
+      "numero": "501",
+      "tipo": "suite",
+      "preco_diaria": 1400.0
+    },
+    "data_checkin": "2025-05-02",
+    "data_checkout": "2025-05-04",
+    "num_noites": 2,
+    "num_hospedes": 2,
+    "valor_total": 2800.0,
+    "status": "confirmada",
+    "canal": "site_proprio",
+    "codigo_reserva": "HN-2025-00110",
+    "observacoes": "Retorno do hóspede recorrente.",
+    "data_criacao": "2025-04-20T14:00:00Z",
+    "data_atualizacao": "2025-04-20T14:00:00Z"
+  }
+]

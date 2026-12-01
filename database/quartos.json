@@ -1,0 +1,297 @@
+[
+  {
+    "_id": "ObjectId('qrt101')",
+    "numero": "101",
+    "andar": 1,
+    "tipo": "standard",
+    "categoria": "economico",
+    "capacidade_max": 2,
+    "preco_diaria": 250.0,
+    "descricao": "Quarto padrão com vista para o jardim interno.",
+    "comodidades": [
+      "ar-condicionado",
+      "tv 42\"",
+      "frigobar",
+      "wifi",
+      "cofre"
+    ],
+    "caracteristicas": {
+      "vista": "jardim",
+      "banheira": false,
+      "varanda": false,
+      "area_m2": 28
+    },
+    "status": "disponivel",
+    "fotos": [
+      "https://storage.hotelnebula.com/quartos/101/foto1.jpg"
+    ],
+    "ultima_limpeza": "2025-03-31T08:00:00Z"
+  },
+  {
+    "_id": "ObjectId('qrt102')",
+    "numero": "102",
+    "andar": 1,
+    "tipo": "standard",
+    "categoria": "economico",
+    "capacidade_max": 2,
+    "preco_diaria": 250.0,
+    "descricao": "Quarto padrão acolhedor no primeiro andar.",
+    "comodidades": [
+      "ar-condicionado",
+      "tv 42\"",
+      "frigobar",
+      "wifi"
+    ],
+    "caracteristicas": {
+      "vista": "jardim",
+      "banheira": false,
+      "varanda": false,
+      "area_m2": 27
+    },
+    "status": "ocupado",
+    "fotos": [
+      "https://storage.hotelnebula.com/quartos/102/foto1.jpg"
+    ],
+    "ultima_limpeza": "2025-04-01T09:10:00Z"
+  },
+  {
+    "_id": "ObjectId('qrt103')",
+    "numero": "103",
+    "andar": 1,
+    "tipo": "standard",
+    "categoria": "economico",
+    "capacidade_max": 1,
+    "preco_diaria": 210.0,
+    "descricao": "Quarto individual ideal para viagens rápidas.",
+    "comodidades": [
+      "ar-condicionado",
+      "tv 42\"",
+      "wifi",
+      "escrivaninha"
+    ],
+    "caracteristicas": {
+      "vista": "rua",
+      "banheira": false,
+      "varanda": false,
+      "area_m2": 22
+    },
+    "status": "disponivel",
+    "fotos": [
+      "https://storage.hotelnebula.com/quartos/103/foto1.jpg"
+    ],
+    "ultima_limpeza": "2025-04-02T07:45:00Z"
+  },
+  {
+    "_id": "ObjectId('qrt201')",
+    "numero": "201",
+    "andar": 2,
+    "tipo": "executivo",
+    "categoria": "intermediario",
+    "capacidade_max": 2,
+    "preco_diaria": 380.0,
+    "descricao": "Quarto executivo com estação de trabalho ampla.",
+    "comodidades": [
+      "ar-condicionado",
+      "tv 50\"",
+      "frigobar",
+      "wifi",
+      "cofre",
+      "escrivaninha",
+      "cafeteira"
+    ],
+    "caracteristicas": {
+      "vista": "cidade",
+      "banheira": false,
+      "varanda": false,
+      "area_m2": 34
+    },
+    "status": "disponivel",
+    "fotos": [
+      "https://storage.hotelnebula.com/quartos/201/foto1.jpg"
+    ],
+    "ultima_limpeza": "2025-04-03T10:00:00Z"
+  },
+  {
+    "_id": "ObjectId('qrt202')",
+    "numero": "202",
+    "andar": 2,
+    "tipo": "executivo",
+    "categoria": "intermediario",
+    "capacidade_max": 2,
+    "preco_diaria": 380.0,
+    "descricao": "Quarto executivo silencioso voltado para a área verde.",
+    "comodidades": [
+      "ar-condicionado",
+      "tv 50\"",
+      "frigobar",
+      "wifi",
+      "cofre",
+      "escrivaninha"
+    ],
+    "caracteristicas": {
+      "vista": "jardim",
+      "banheira": false,
+      "varanda": true,
+      "area_m2": 36
+    },
+    "status": "ocupado",
+    "fotos": [
+      "https://storage.hotelnebula.com/quartos/202/foto1.jpg"
+    ],
+    "ultima_limpeza": "2025-04-03T11:20:00Z"
+  },
+  {
+    "_id": "ObjectId('qrt301')",
+    "numero": "301",
+    "andar": 3,
+    "tipo": "deluxe",
+    "categoria": "superior",
+    "capacidade_max": 3,
+    "preco_diaria": 520.0,
+    "descricao": "Quarto deluxe com varanda e vista panorâmica.",
+    "comodidades": [
+      "ar-condicionado",
+      "tv 55\"",
+      "frigobar",
+      "wifi",
+      "cofre",
+      "cafeteira",
+      "roupao"
+    ],
+    "caracteristicas": {
+      "vista": "mar",
+      "banheira": false,
+      "varanda": true,
+      "area_m2": 45
+    },
+    "status": "disponivel",
+    "fotos": [
+      "https://storage.hotelnebula.com/quartos/301/foto1.jpg"
+    ],
+    "ultima_limpeza": "2025-04-04T08:30:00Z"
+  },
+  {
+    "_id": "ObjectId('qrt302')",
+    "numero": "302",
+    "andar": 3,
+    "tipo": "deluxe",
+    "categoria": "superior",
+    "capacidade_max": 3,
+    "preco_diaria": 540.0,
+    "descricao": "Quarto deluxe com banheira de imersão e varanda.",
+    "comodidades": [
+      "ar-condicionado",
+      "tv 55\"",
+      "frigobar",
+      "wifi",
+      "cofre",
+      "cafeteira",
+      "roupao"
+    ],
+    "caracteristicas": {
+      "vista": "mar",
+      "banheira": true,
+      "varanda": true,
+      "area_m2": 48
+    },
+    "status": "manutencao",
+    "fotos": [
+      "https://storage.hotelnebula.com/quartos/302/foto1.jpg"
+    ],
+    "ultima_limpeza": "2025-04-01T14:00:00Z"
+  },
+  {
+    "_id": "ObjectId('qrt401')",
+    "numero": "401",
+    "andar": 4,
+    "tipo": "suite",
+    "categoria": "luxo",
+    "capacidade_max": 4,
+    "preco_diaria": 850.0,
+    "descricao": "Suíte de luxo com sala de estar separada e banheira.",
+    "comodidades": [
+      "ar-condicionado",
+      "tv 65\"",
+      "frigobar",
+      "wifi",
+      "cofre",
+      "cafeteira",
+      "roupao",
+      "adega"
+    ],
+    "caracteristicas": {
+      "vista": "mar",
+      "banheira": true,
+      "varanda": true,
+      "area_m2": 72
+    },
+    "status": "disponivel",
+    "fotos": [
+      "https://storage.hotelnebula.com/quartos/401/foto1.jpg"
+    ],
+    "ultima_limpeza": "2025-04-05T09:00:00Z"
+  },
+  {
+    "_id": "ObjectId('qrt402')",
+    "numero": "402",
+    "andar": 4,
+    "tipo": "suite",
+    "categoria": "luxo",
+    "capacidade_max": 4,
+    "preco_diaria": 890.0,
+    "descricao": "Suíte com hidromassagem privativa e vista privilegiada.",
+    "comodidades": [
+      "ar-condicionado",
+      "tv 65\"",
+      "frigobar",
+      "wifi",
+      "cofre",
+      "cafeteira",
+      "roupao",
+      "hidromassagem"
+    ],
+    "caracteristicas": {
+      "vista": "mar",
+      "banheira": true,
+      "varanda": true,
+      "area_m2": 78
+    },
+    "status": "ocupado",
+    "fotos": [
+      "https://storage.hotelnebula.com/quartos/402/foto1.jpg"
+    ],
+    "ultima_limpeza": "2025-04-05T10:15:00Z"
+  },
+  {
+    "_id": "ObjectId('qrt501')",
+    "numero": "501",
+    "andar": 5,
+    "tipo": "suite",
+    "categoria": "presidencial",
+    "capacidade_max": 4,
+    "preco_diaria": 1400.0,
+    "descricao": "Suíte presidencial no topo do hotel com terraço privativo.",
+    "comodidades": [
+      "ar-condicionado",
+      "tv 75\"",
+      "frigobar",
+      "wifi",
+      "cofre",
+      "cafeteira",
+      "roupao",
+      "adega",
+      "hidromassagem"
+    ],
+    "caracteristicas": {
+      "vista": "mar",
+      "banheira": true,
+      "varanda": true,
+      "area_m2": 120
+    },
+    "status": "disponivel",
+    "fotos": [
+      "https://storage.hotelnebula.com/quartos/501/foto1.jpg"
+    ],
+    "ultima_limpeza": "2025-04-06T08:00:00Z"
+  }
+]

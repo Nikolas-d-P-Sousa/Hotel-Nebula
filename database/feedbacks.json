@@ -1,0 +1,202 @@
+[
+  {
+    "_id": "ObjectId('fdb2025001')",
+    "hospede_id": "ObjectId('hsp001')",
+    "hospedagem_id": "ObjectId('hpd2025001')",
+    "quarto_id": "ObjectId('qrt101')",
+    "data_avaliacao": "2025-04-15T09:00:00Z",
+    "nota_geral": 4.5,
+    "notas_detalhadas": {
+      "limpeza": 5,
+      "atendimento": 5,
+      "conforto": 4,
+      "custo_beneficio": 4,
+      "localizacao": 5
+    },
+    "comentario": "Ótima estadia! A equipe foi muito atenciosa e o quarto estava impecável.",
+    "resposta_hotel": {
+      "texto": "Obrigado pelo feedback, Carlos! Esperamos recebê-lo novamente em breve.",
+      "data": "2025-04-16T10:30:00Z",
+      "funcionario_id": "ObjectId('fnc003')"
+    },
+    "visivel": true
+  },
+  {
+    "_id": "ObjectId('fdb2025002')",
+    "hospede_id": "ObjectId('hsp002')",
+    "hospedagem_id": "ObjectId('hpd2025002')",
+    "quarto_id": "ObjectId('qrt301')",
+    "data_avaliacao": "2025-04-14T11:20:00Z",
+    "nota_geral": 5.0,
+    "notas_detalhadas": {
+      "limpeza": 5,
+      "atendimento": 5,
+      "conforto": 5,
+      "custo_beneficio": 5,
+      "localizacao": 5
+    },
+    "comentario": "Vista incrível da varanda e massagem relaxante maravilhosa.",
+    "resposta_hotel": {
+      "texto": "Que bom que aproveitou a vista e o spa, Mariana!",
+      "data": "2025-04-14T16:00:00Z",
+      "funcionario_id": "ObjectId('fnc001')"
+    },
+    "visivel": true
+  },
+  {
+    "_id": "ObjectId('fdb2025003')",
+    "hospede_id": "ObjectId('hsp003')",
+    "hospedagem_id": "ObjectId('hpd2025003')",
+    "quarto_id": "ObjectId('qrt102')",
+    "data_avaliacao": "2025-04-16T08:15:00Z",
+    "nota_geral": 4.0,
+    "notas_detalhadas": {
+      "limpeza": 4,
+      "atendimento": 4,
+      "conforto": 4,
+      "custo_beneficio": 5,
+      "localizacao": 3
+    },
+    "comentario": "Bom custo-benefício para quem busca simplicidade e tranquilidade.",
+    "resposta_hotel": null,
+    "visivel": true
+  },
+  {
+    "_id": "ObjectId('fdb2025004')",
+    "hospede_id": "ObjectId('hsp004')",
+    "hospedagem_id": "ObjectId('hpd2025004')",
+    "quarto_id": "ObjectId('qrt401')",
+    "data_avaliacao": "2025-04-19T10:40:00Z",
+    "nota_geral": 5.0,
+    "notas_detalhadas": {
+      "limpeza": 5,
+      "atendimento": 5,
+      "conforto": 5,
+      "custo_beneficio": 4,
+      "localizacao": 5
+    },
+    "comentario": "Comemoramos nosso aniversário de casamento de forma inesquecível.",
+    "resposta_hotel": {
+      "texto": "Parabéns pelo aniversário, Beatriz! Foi um prazer fazer parte desse momento.",
+      "data": "2025-04-19T15:10:00Z",
+      "funcionario_id": "ObjectId('fnc003')"
+    },
+    "visivel": true
+  },
+  {
+    "_id": "ObjectId('fdb2025005')",
+    "hospede_id": "ObjectId('hsp005')",
+    "hospedagem_id": "ObjectId('hpd2025005')",
+    "quarto_id": "ObjectId('qrt201')",
+    "data_avaliacao": "2025-04-20T09:05:00Z",
+    "nota_geral": 4.2,
+    "notas_detalhadas": {
+      "limpeza": 4,
+      "atendimento": 4,
+      "conforto": 4,
+      "custo_beneficio": 4,
+      "localizacao": 5
+    },
+    "comentario": "Wi-fi estável e escrivaninha confortável para trabalhar.",
+    "resposta_hotel": null,
+    "visivel": true
+  },
+  {
+    "_id": "ObjectId('fdb2025006')",
+    "hospede_id": "ObjectId('hsp006')",
+    "hospedagem_id": "ObjectId('hpd2025006')",
+    "quarto_id": "ObjectId('qrt301')",
+    "data_avaliacao": "2025-04-23T14:25:00Z",
+    "nota_geral": 4.6,
+    "notas_detalhadas": {
+      "limpeza": 5,
+      "atendimento": 5,
+      "conforto": 4,
+      "custo_beneficio": 4,
+      "localizacao": 5
+    },
+    "comentario": "Café da manhã variado e quarto bem iluminado.",
+    "resposta_hotel": {
+      "texto": "Agradecemos sua avaliação, Camila! Até a próxima visita.",
+      "data": "2025-04-24T09:30:00Z",
+      "funcionario_id": "ObjectId('fnc002')"
+    },
+    "visivel": true
+  },
+  {
+    "_id": "ObjectId('fdb2025007')",
+    "hospede_id": "ObjectId('hsp007')",
+    "hospedagem_id": "ObjectId('hpd2025007')",
+    "quarto_id": "ObjectId('qrt103')",
+    "data_avaliacao": "2025-04-24T11:50:00Z",
+    "nota_geral": 3.6,
+    "notas_detalhadas": {
+      "limpeza": 4,
+      "atendimento": 4,
+      "conforto": 3,
+      "custo_beneficio": 4,
+      "localizacao": 3
+    },
+    "comentario": "Quarto compacto, atendeu bem para duas noites.",
+    "resposta_hotel": null,
+    "visivel": true
+  },
+  {
+    "_id": "ObjectId('fdb2025008')",
+    "hospede_id": "ObjectId('hsp008')",
+    "hospedagem_id": "ObjectId('hpd2025008')",
+    "quarto_id": "ObjectId('qrt402')",
+    "data_avaliacao": "2025-04-28T16:10:00Z",
+    "nota_geral": 4.8,
+    "notas_detalhadas": {
+      "limpeza": 5,
+      "atendimento": 5,
+      "conforto": 5,
+      "custo_beneficio": 4,
+      "localizacao": 5
+    },
+    "comentario": "O transfer facilitou muito a chegada e a hidromassagem é excelente.",
+    "resposta_hotel": {
+      "texto": "Ficamos felizes que o transfer e a suíte tenham superado suas expectativas, Sophia!",
+      "data": "2025-04-29T10:00:00Z",
+      "funcionario_id": "ObjectId('fnc009')"
+    },
+    "visivel": true
+  },
+  {
+    "_id": "ObjectId('fdb2025009')",
+    "hospede_id": "ObjectId('hsp009')",
+    "hospedagem_id": "ObjectId('hpd2025009')",
+    "quarto_id": "ObjectId('qrt202')",
+    "data_avaliacao": "2025-04-29T08:45:00Z",
+    "nota_geral": 4.4,
+    "notas_detalhadas": {
+      "limpeza": 4,
+      "atendimento": 5,
+      "conforto": 4,
+      "custo_beneficio": 4,
+      "localizacao": 5
+    },
+    "comentario": "A passadoria expressa salvou minhas camisas antes das reuniões.",
+    "resposta_hotel": null,
+    "visivel": true
+  },
+  {
+    "_id": "ObjectId('fdb2025010')",
+    "hospede_id": "ObjectId('hsp001')",
+    "hospedagem_id": "ObjectId('hpd2025010')",
+    "quarto_id": "ObjectId('qrt101')",
+    "data_avaliacao": "2025-03-08T12:00:00Z",
+    "nota_geral": 4.5,
+    "notas_detalhadas": {
+      "limpeza": 5,
+      "atendimento": 4,
+      "conforto": 4,
+      "custo_beneficio": 5,
+      "localizacao": 5
+    },
+    "comentario": "Passear de bicicleta logo cedo foi um ótimo diferencial.",
+    "resposta_hotel": null,
+    "visivel": true
+  }
+]

@@ -1,0 +1,218 @@
+[
+  {
+    "_id": "ObjectId('pgt2025001')",
+    "hospedagem_id": "ObjectId('hpd2025001')",
+    "reserva_id": "ObjectId('rsv2025001')",
+    "hospede_id": "ObjectId('hsp001')",
+    "valor_total": 1170.0,
+    "status": "pago",
+    "data_pagamento": "2025-04-14T11:05:00Z",
+    "parcelas": [
+      {
+        "metodo": "cartao_credito",
+        "bandeira": "Visa",
+        "valor": 1000.0,
+        "num_parcelas": 2,
+        "status": "aprovado",
+        "transacao_id": "TXN-VISA-00101"
+      },
+      {
+        "metodo": "pix",
+        "valor": 170.0,
+        "status": "aprovado",
+        "transacao_id": "TXN-PIX-00101"
+      }
+    ],
+    "nota_fiscal": "NF-e 000501",
+    "data_criacao": "2025-04-14T11:05:00Z"
+  },
+  {
+    "_id": "ObjectId('pgt2025002')",
+    "hospedagem_id": "ObjectId('hpd2025002')",
+    "reserva_id": "ObjectId('rsv2025002')",
+    "hospede_id": "ObjectId('hsp002')",
+    "valor_total": 1220.0,
+    "status": "pago",
+    "data_pagamento": "2025-04-13T11:40:00Z",
+    "parcelas": [
+      {
+        "metodo": "cartao_credito",
+        "bandeira": "Mastercard",
+        "valor": 1220.0,
+        "num_parcelas": 1,
+        "status": "aprovado",
+        "transacao_id": "TXN-MC-00102"
+      }
+    ],
+    "nota_fiscal": "NF-e 000502",
+    "data_criacao": "2025-04-13T11:40:00Z"
+  },
+  {
+    "_id": "ObjectId('pgt2025003')",
+    "hospedagem_id": "ObjectId('hpd2025003')",
+    "reserva_id": "ObjectId('rsv2025003')",
+    "hospede_id": "ObjectId('hsp003')",
+    "valor_total": 825.0,
+    "status": "pago",
+    "data_pagamento": "2025-04-15T10:15:00Z",
+    "parcelas": [
+      {
+        "metodo": "pix",
+        "valor": 825.0,
+        "status": "aprovado",
+        "transacao_id": "TXN-PIX-00103"
+      }
+    ],
+    "nota_fiscal": "NF-e 000503",
+    "data_criacao": "2025-04-15T10:15:00Z"
+  },
+  {
+    "_id": "ObjectId('pgt2025004')",
+    "hospedagem_id": "ObjectId('hpd2025004')",
+    "reserva_id": "ObjectId('rsv2025004')",
+    "hospede_id": "ObjectId('hsp004')",
+    "valor_total": 2900.0,
+    "status": "pago",
+    "data_pagamento": "2025-04-18T11:25:00Z",
+    "parcelas": [
+      {
+        "metodo": "cartao_credito",
+        "bandeira": "Amex",
+        "valor": 2900.0,
+        "num_parcelas": 3,
+        "status": "aprovado",
+        "transacao_id": "TXN-AMEX-00104"
+      }
+    ],
+    "nota_fiscal": "NF-e 000504",
+    "data_criacao": "2025-04-18T11:25:00Z"
+  },
+  {
+    "_id": "ObjectId('pgt2025005')",
+    "hospedagem_id": "ObjectId('hpd2025005')",
+    "reserva_id": "ObjectId('rsv2025005')",
+    "hospede_id": "ObjectId('hsp005')",
+    "valor_total": 1245.0,
+    "status": "pago",
+    "data_pagamento": "2025-04-19T09:35:00Z",
+    "parcelas": [
+      {
+        "metodo": "cartao_debito",
+        "bandeira": "Visa",
+        "valor": 1245.0,
+        "num_parcelas": 1,
+        "status": "aprovado",
+        "transacao_id": "TXN-DEB-00105"
+      }
+    ],
+    "nota_fiscal": "NF-e 000505",
+    "data_criacao": "2025-04-19T09:35:00Z"
+  },
+  {
+    "_id": "ObjectId('pgt2025006')",
+    "hospedagem_id": "ObjectId('hpd2025006')",
+    "reserva_id": "ObjectId('rsv2025006')",
+    "hospede_id": "ObjectId('hsp006')",
+    "valor_total": 1130.0,
+    "status": "pago",
+    "data_pagamento": "2025-04-22T11:10:00Z",
+    "parcelas": [
+      {
+        "metodo": "pix",
+        "valor": 1130.0,
+        "status": "aprovado",
+        "transacao_id": "TXN-PIX-00106"
+      }
+    ],
+    "nota_fiscal": "NF-e 000506",
+    "data_criacao": "2025-04-22T11:10:00Z"
+  },
+  {
+    "_id": "ObjectId('pgt2025007')",
+    "hospedagem_id": "ObjectId('hpd2025007')",
+    "reserva_id": "ObjectId('rsv2025007')",
+    "hospede_id": "ObjectId('hsp007')",
+    "valor_total": 420.0,
+    "status": "pago",
+    "data_pagamento": "2025-04-23T09:45:00Z",
+    "parcelas": [
+      {
+        "metodo": "dinheiro",
+        "valor": 420.0,
+        "status": "aprovado",
+        "transacao_id": "TXN-CASH-00107"
+      }
+    ],
+    "nota_fiscal": "NF-e 000507",
+    "data_criacao": "2025-04-23T09:45:00Z"
+  },
+  {
+    "_id": "ObjectId('pgt2025008')",
+    "hospedagem_id": "ObjectId('hpd2025008')",
+    "reserva_id": "ObjectId('rsv2025008')",
+    "hospede_id": "ObjectId('hsp008')",
+    "valor_total": 3090.0,
+    "status": "pago",
+    "data_pagamento": "2025-04-27T11:15:00Z",
+    "parcelas": [
+      {
+        "metodo": "cartao_credito",
+        "bandeira": "Visa",
+        "valor": 2670.0,
+        "num_parcelas": 2,
+        "status": "aprovado",
+        "transacao_id": "TXN-VISA-00108"
+      },
+      {
+        "metodo": "cartao_credito",
+        "bandeira": "Mastercard",
+        "valor": 420.0,
+        "num_parcelas": 1,
+        "status": "aprovado",
+        "transacao_id": "TXN-MC-00108"
+      }
+    ],
+    "nota_fiscal": "NF-e 000508",
+    "data_criacao": "2025-04-27T11:15:00Z"
+  },
+  {
+    "_id": "ObjectId('pgt2025009')",
+    "hospedagem_id": "ObjectId('hpd2025009')",
+    "reserva_id": "ObjectId('rsv2025009')",
+    "hospede_id": "ObjectId('hsp009')",
+    "valor_total": 1220.0,
+    "status": "pago",
+    "data_pagamento": "2025-04-28T10:50:00Z",
+    "parcelas": [
+      {
+        "metodo": "pix",
+        "valor": 1220.0,
+        "status": "aprovado",
+        "transacao_id": "TXN-PIX-00109"
+      }
+    ],
+    "nota_fiscal": "NF-e 000509",
+    "data_criacao": "2025-04-28T10:50:00Z"
+  },
+  {
+    "_id": "ObjectId('pgt2025010')",
+    "hospedagem_id": "ObjectId('hpd2025010')",
+    "reserva_id": "ObjectId('rsv2025001')",
+    "hospede_id": "ObjectId('hsp001')",
+    "valor_total": 550.0,
+    "status": "pago",
+    "data_pagamento": "2025-03-07T10:55:00Z",
+    "parcelas": [
+      {
+        "metodo": "cartao_credito",
+        "bandeira": "Visa",
+        "valor": 550.0,
+        "num_parcelas": 1,
+        "status": "aprovado",
+        "transacao_id": "TXN-VISA-00110"
+      }
+    ],
+    "nota_fiscal": "NF-e 000490",
+    "data_criacao": "2025-03-07T10:55:00Z"
+  }
+]
